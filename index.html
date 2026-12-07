@@ -1,329 +1,290 @@
-
 <!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antez Medya | Sosyal Medya Yöneticiliği & Prodüksiyon Ajansı</title>
-  <meta name="description" content="Antez Medya ile markanız için profesyonel saha çekimi, Reels prodüksiyonu, kreatif tasarım ve uçtan uca sosyal medya yöneticiliği hizmetleriyle dijitalde fark yaratın." />
-
-  <!-- Google Fonts: Editoryal Serif Başlıklar & Modern Sans Arayüz -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Özel Renk Paleti (#5D0703 Cherry, #FC703C Orange, #F4F3E6 Cream, #FFA175 Peach) -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cherry: '#5D0703',
-            orange: '#FC703C',
-            cream: '#F4F3E6',
-            peach: '#FFA175',
-          },
-          fontFamily: {
-            serif: ['"DM Serif Display"', '"Cormorant Garamond"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          boxShadow: {
-            'editorial': '0 22px 55px -15px rgba(93, 7, 3, 0.16)',
-            'orange-glow': '0 14px 32px -8px rgba(252, 112, 60, 0.45)',
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    ::selection {
-      background-color: #FC703C;
-      color: #F4F3E6;
-    }
-
-    body {
-      background-color: #F4F3E6;
-      color: #5D0703;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    .bg-cherry-pattern {
-      background-color: #5D0703;
-      background-image:
-        radial-gradient(circle at 85% 15%, rgba(252, 112, 60, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(255, 161, 117, 0.14) 0%, transparent 45%);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antez Medya | Sosyal Medya Yöneticiliği & Prodüksiyon</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{orange:'#FC703C',cherry:'#5D0703',cream:'#F4F3E6',peach:'#FFA175'},fontFamily:{serif:['"Playfair Display"','serif'],sans:['"Plus Jakarta Sans"','sans-serif']}}}}
+</script>
+<style>
+body{background:#F4F3E6;color:#5D0703;font-family:'Plus Jakarta Sans',sans-serif}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -10px rgba(93,7,3,.18)}
+</style>
 </head>
 <body class="antialiased selection:bg-orange selection:text-cream">
 
-  <!-- ÜST NAVİGASYON (STICKY HEADER) -->
-  <header id="navbar" class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-cherry/10 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Marka Logosu -->
-        <a href="#ana-sayfa" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-2xl bg-cherry flex items-center justify-center relative overflow-hidden shadow-md group-hover:scale-105 transition-transform">
-            <div class="grid grid-cols-2 w-6 h-6 rounded-full overflow-hidden">
-              <span class="bg-peach"></span>
-              <span class="bg-cream"></span>
-              <span class="bg-cherry"></span>
-              <span class="bg-orange"></span>
-            </div>
-          </div>
-          <div>
-            <span class="font-serif text-2xl tracking-tight text-cherry block leading-none">Antez Medya</span>
-            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-orange block mt-1">Yönetim & Prodüksiyon</span>
-          </div>
-        </a>
-
-        <!-- Masaüstü Menü Bağlantıları -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-cherry/85">
-          <a href="#ana-sayfa" class="hover:text-orange transition-colors">Ana Sayfa</a>
-          <a href="#hizmetler" class="hover:text-orange transition-colors">Neler Yapıyoruz?</a>
-          <a href="#surec" class="hover:text-orange transition-colors">Çekim & Süreç</a>
-          <a href="#paketler" class="hover:text-orange transition-colors">Aylık Paketler</a>
-          <a href="#cekim-paketleri" class="hover:text-orange transition-colors">Çekim Paketleri</a>
-        </nav>
-
-        <!-- Sağ Aksiyon Butonları -->
-        <div class="hidden sm:flex items-center gap-3">
-          <button type="button" onclick="openAuditModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-cherry border border-cherry/20 hover:border-cherry hover:bg-peach/25 transition-all">
-            Ücretsiz Analiz
-          </button>
-          <a href="#paketler" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-orange text-cream shadow-orange-glow hover:bg-cherry transition-all flex items-center gap-2">
-            <span>Paketleri İncele</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- Mobil Menü Açma Butonu -->
-        <button id="mobile-menu-btn" aria-label="Menüyü Aç" class="lg:hidden p-2.5 rounded-xl bg-cherry text-cream hover:bg-orange transition-colors">
-          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobil Açılır Çekmece Menü -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-cherry/10 px-4 pt-4 pb-6 space-y-2.5 shadow-xl">
-      <a href="#ana-sayfa" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-cherry hover:bg-peach/30">Ana Sayfa</a>
-      <a href="#hizmetler" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-cherry hover:bg-peach/30">Neler Yapıyoruz?</a>
-      <a href="#surec" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-cherry hover:bg-peach/30">Çekim & Yönetim Süreci</a>
-      <a href="#paketler" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-cherry hover:bg-peach/30">Aylık Yönetim & Çekim Paketleri</a>
-      <a href="#cekim-paketleri" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-cherry hover:bg-peach/30">Tek Seferlik Çekim Paketleri</a>
-      <div class="pt-3 grid grid-cols-2 gap-3">
-        <button type="button" onclick="closeMobileAndOpenAudit()" class="py-3 rounded-xl font-bold border border-cherry text-cherry text-sm">Ücretsiz Analiz</button>
-        <a href="#paketler" class="mobile-link text-center py-3 rounded-xl font-bold bg-orange text-cream text-sm">Teklif Al</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- KAHRAMAN (HERO) BÖLÜMÜ -->
-  <section id="ana-sayfa" class="bg-cherry-pattern text-cream relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Sol Kolon: Ana Mesaj & CTA -->
-        <div class="lg:col-span-7 space-y-7">
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cream/10 border border-peach/30 backdrop-blur-sm">
-            <span class="w-2.5 h-2.5 rounded-full bg-orange animate-pulse"></span>
-            <span class="text-xs sm:text-sm font-semibold tracking-wide text-peach">Kreatif Prodüksiyon & Sosyal Medya Yöneticiliği</span>
-          </div>
-
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] leading-[1.08] tracking-tight text-cream">
-            Markanızı Profesyonel Çekim ve <span class="text-orange italic">Stratejik Yönetimle</span> Büyütün.
-          </h1>
-
-          <p class="text-base sm:text-lg text-cream/85 max-w-2xl leading-relaxed font-normal">
-            <strong class="text-peach font-semibold">Antez Medya</strong> olarak işletmenizin hikayesini sinematik kamera çekimleri, yüksek izlenmeli Reels kurguları, marka kimliği tasarımı ve düzenli içerik planlamasıyla dijitalde güçlü bir vitrine dönüştürüyoruz.
-          </p>
-
-          <!-- Çift Dönüşüm Butonu -->
-          <div class="flex flex-col sm:flex-row gap-4 pt-2">
-            <a href="#paketler" class="px-8 py-4 rounded-2xl bg-orange text-cream font-bold text-base shadow-orange-glow hover:bg-peach hover:text-cherry transition-all text-center flex items-center justify-center gap-2.5">
-              <span>Yönetim & Çekim Paketleri</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-            <button type="button" onclick="openAuditModal()" class="px-8 py-4 rounded-2xl bg-cream text-cherry font-bold text-base hover:bg-peach transition-all text-center flex items-center justify-center gap-2.5">
-              <svg class="w-5 h-5 text-orange" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-              <span>Ücretsiz Hesap & İçerik Analizi</span>
-            </button>
-          </div>
-
-          <!-- Butik Ajans Güvenceleri -->
-          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-cream/75">
-            <div class="flex items-center gap-2">
-              <svg class="w-5 h-5 text-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span>Yerinde Profesyonel Ekipman & Çekim</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg class="w-5 h-5 text-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span>Senaryo & Kurgu Odaklı Reels Üretimi</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg class="w-5 h-5 text-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span>Sözleşmeli & Raporlu Ajans Yönetimi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sağ Kolon: Prodüksiyon & Yönetim Stüdyo Özeti Kartı -->
-        <div class="lg:col-span-5">
-          <div class="bg-cream text-cherry rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-peach/60 relative">
-            <div class="flex items-center justify-between pb-5 border-b border-cherry/10">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-cherry text-cream flex items-center justify-center font-serif text-2xl">
-                  A
-                </div>
-                <div>
-                  <span class="font-bold text-base text-cherry block">Antez Prodüksiyon & Yönetim</span>
-                  <span class="text-xs text-cherry/65">Aylık Kreatif Operasyon Özeti</span>
-                </div>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-orange/15 text-orange text-xs font-extrabold">360° Ajans</span>
-            </div>
-
-            <!-- Prodüksiyon Kalemleri -->
-            <div class="grid grid-cols-2 gap-4 my-6">
-              <div class="p-4 rounded-2xl bg-peach/30 border border-cherry/10">
-                <span class="text-xs font-semibold text-cherry/70 block">Saha & Stüdyo Çekimi</span>
-                <span class="font-serif text-2xl sm:text-3xl text-cherry mt-1 block">4K / 60fps</span>
-                <span class="text-xs font-bold text-orange mt-1 inline-block">Gimbal & Işık Kurulumu</span>
-              </div>
-              <div class="p-4 rounded-2xl bg-peach/30 border border-cherry/10">
-                <span class="text-xs font-semibold text-cherry/70 block">İçerik Teslim Süresi</span>
-                <span class="font-serif text-2xl sm:text-3xl text-cherry mt-1 block">72 Saat</span>
-                <span class="text-xs font-bold text-orange mt-1 inline-block">Renk & Kurgu Dahil</span>
-              </div>
-            </div>
-
-            <!-- Operasyon Standartları -->
-            <div class="space-y-3.5 text-xs sm:text-sm">
-              <div class="flex items-center justify-between p-3 rounded-xl bg-white/80 border border-cherry/10">
-                <span class="font-semibold text-cherry">Aylık İçerik & Çekim Takvimi</span>
-                <span class="font-extrabold text-orange">Onaylı Planlama</span>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-white/80 border border-cherry/10">
-                <span class="font-semibold text-cherry">Reels Kanca (Hook) & Kurgu</span>
-                <span class="font-extrabold text-cherry">Keşfet Odaklı</span>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-white/80 border border-cherry/10">
-                <span class="font-semibold text-cherry">Meta Reklam & Bütçe Yönetimi</span>
-                <span class="font-extrabold text-orange">Dönüşüm Odaklı</span>
-              </div>
-            </div>
-
-            <div class="mt-6 pt-5 border-t border-cherry/10 flex items-center justify-between gap-3">
-              <span class="text-xs font-semibold text-cherry/75">Markanıza özel çekim planı hazırlayalım.</span>
-              <button type="button" onclick="openAuditModal()" class="text-xs font-extrabold uppercase tracking-wider text-orange hover:text-cherry transition-colors shrink-0">
-                Analiz İste →
-              </button>
-            </div>
-          </div>
+<!-- Üst Menü -->
+<header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-cherry/10">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-cherry flex items-center justify-center">
+        <div class="w-4 h-4 rounded-full overflow-hidden grid grid-cols-2">
+          <span class="bg-peach"></span><span class="bg-cream"></span>
+          <span class="bg-cherry"></span><span class="bg-orange"></span>
         </div>
       </div>
+      <div>
+        <div class="font-serif text-lg font-bold leading-none text-cherry">Antez Medya</div>
+        <div class="text-[9px] tracking-[0.18em] font-bold text-orange uppercase mt-0.5">Yönetim & Prodüksiyon</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+      <a href="#hizmetler" class="hover:text-orange transition">Hizmetler</a>
+      <a href="#surec" class="hover:text-orange transition">Süreç</a>
+      <a href="#paketler" class="hover:text-orange transition">Paketler</a>
+      <a href="#cekim" class="hover:text-orange transition">Tek Seferlik Çekim</a>
+    </nav>
+    <button onclick="openModal('Genel Bilgi & Teklif Talebi','Özel Teklif')" class="bg-cherry text-cream text-xs sm:text-sm font-semibold px-4 py-2 rounded-full hover:bg-orange transition">Hemen Başla</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="pt-12 pb-16 px-4 bg-gradient-to-b from-peach/20 to-cream">
+  <div class="max-w-4xl mx-auto text-center">
+    <span class="inline-block px-3.5 py-1 rounded-full bg-peach/45 text-cherry text-[11px] font-bold tracking-widest uppercase mb-5">Sosyal Medya Yöneticiliği & Saha Çekimi</span>
+    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-cherry mb-5">
+      Markanızı <span class="italic text-orange">profesyonel çekim</span> ve stratejik yönetimle büyütün.
+    </h1>
+    <p class="text-cherry/80 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+      İşletmeniz için aylık içerik planlaması, 4K Reels ve ürün çekimleri, kurgu ve tam kapsamlı hesap yönetimini tek çatı altında sunuyoruz.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#paketler" class="bg-cherry text-cream font-semibold px-7 py-3.5 rounded-full hover:bg-orange transition shadow-md">Paketleri İncele</a>
+      <button onclick="openModal('Ücretsiz Marka & Hesap Analizi','Ücretsiz Analiz')" class="bg-white text-cherry border border-cherry/20 font-semibold px-7 py-3.5 rounded-full hover:border-orange transition">Ücretsiz Analiz Al</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CANLI İSTATİSTİK SAYAÇLARI -->
-  <section class="relative -mt-10 z-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="bg-cream rounded-3xl shadow-editorial border border-cherry/10 p-6 sm:p-10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-        <div class="text-center lg:border-r border-cherry/10">
-          <div class="font-serif text-3xl sm:text-5xl text-cherry flex items-center justify-center">
-            <span>+</span><span class="counter" data-target="180">0</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-cherry/75 mt-2 uppercase tracking-wider">Yönetilen Marka & İşletme</p>
+<!-- Hizmetler -->
+<section id="hizmetler" class="py-16 px-4 max-w-5xl mx-auto">
+  <div class="text-center mb-10">
+    <span class="text-orange text-xs font-bold tracking-widest uppercase">Neler Yapıyoruz?</span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Ajans & Prodüksiyon Çözümlerimiz</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="card bg-white p-7 rounded-3xl border border-cherry/10">
+      <div class="w-11 h-11 rounded-2xl bg-peach/40 flex items-center justify-center font-bold text-cherry mb-5">01</div>
+      <h3 class="font-serif text-2xl font-bold mb-2.5">Sosyal Medya Yöneticiliği</h3>
+      <p class="text-sm text-cherry/75 leading-relaxed mb-5">Aylık içerik takvimi, metin yazarlığı, düzenli paylaşım planlaması ve topluluk yönetimiyle hesabınızı aktif ve kurumsal tutuyoruz.</p>
+      <div class="text-xs font-bold text-orange border-t border-cherry/10 pt-3">İçerik Takvimi + Moderasyon</div>
+    </div>
+    <div class="card bg-white p-7 rounded-3xl border border-cherry/10">
+      <div class="w-11 h-11 rounded-2xl bg-peach/40 flex items-center justify-center font-bold text-cherry mb-5">02</div>
+      <h3 class="font-serif text-2xl font-bold mb-2.5">Profesyonel Video & Reels Çekimi</h3>
+      <p class="text-sm text-cherry/75 leading-relaxed mb-5">İşletmenize gelerek 4K kamera, gimbal ve profesyonel ışık kurulumuyla dikkat çekici mekan, ürün ve ekip tanıtım videoları çekiyoruz.</p>
+      <div class="text-xs font-bold text-orange border-t border-cherry/10 pt-3">Saha Çekimi + Sinematik Kurgu</div>
+    </div>
+    <div class="card bg-white p-7 rounded-3xl border border-cherry/10">
+      <div class="w-11 h-11 rounded-2xl bg-peach/40 flex items-center justify-center font-bold text-cherry mb-5">03</div>
+      <h3 class="font-serif text-2xl font-bold mb-2.5">Ürün & Katalog Fotoğrafçılığı</h3>
+      <p class="text-sm text-cherry/75 leading-relaxed mb-5">Restoran menüleri, butik koleksiyonları ve kurumsal vitrinler için yüksek çözünürlüklü çekim ve renk düzenleme hizmeti sunuyoruz.</p>
+      <div class="text-xs font-bold text-orange border-t border-cherry/10 pt-3">Stüdyo & Mekan Fotoğrafçılığı</div>
+    </div>
+  </div>
+</section>
+
+<!-- Süreç -->
+<section id="surec" class="py-14 px-4 bg-cherry text-cream">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-peach text-xs font-bold tracking-widest uppercase">Çalışma Sistemimiz</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">4 Adımda Profesyonel Akış</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white/5 border border-peach/20 p-6 rounded-2xl">
+        <div class="text-orange font-serif text-2xl font-bold mb-2">01. Analiz</div>
+        <p class="text-xs text-cream/80 leading-relaxed">Markanızı, rakiplerinizi ve hedef kitlenizi analiz ederek içerik dilini belirliyoruz.</p>
+      </div>
+      <div class="bg-white/5 border border-peach/20 p-6 rounded-2xl">
+        <div class="text-orange font-serif text-2xl font-bold mb-2">02. Çekim</div>
+        <p class="text-xs text-cream/80 leading-relaxed">Belirlenen senaryolara göre işletmenizde profesyonel ekipmanla çekimleri tamamlıyoruz.</p>
+      </div>
+      <div class="bg-white/5 border border-peach/20 p-6 rounded-2xl">
+        <div class="text-orange font-serif text-2xl font-bold mb-2">03. Kurgu</div>
+        <p class="text-xs text-cream/80 leading-relaxed">Dinamik kurgu, renk düzenleme, altyazı ve kapak tasarımlarıyla içerikleri hazırlıyoruz.</p>
+      </div>
+      <div class="bg-white/5 border border-peach/20 p-6 rounded-2xl">
+        <div class="text-orange font-serif text-2xl font-bold mb-2">04. Yönetim</div>
+        <p class="text-xs text-cream/80 leading-relaxed">Onayınızla paylaşımları yayınlıyor, reklam ve aylık performans raporlarını sunuyoruz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Aylık Yönetim & Çekim Paketleri -->
+<section id="paketler" class="py-16 px-4 max-w-5xl mx-auto">
+  <div class="text-center mb-10">
+    <span class="text-orange text-xs font-bold tracking-widest uppercase">Aylık Ajans Paketleri</span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Sosyal Medya Yöneticiliği & Çekim</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6 items-stretch">
+    <!-- Başlangıç -->
+    <div class="card bg-white p-7 rounded-3xl border border-cherry/10 flex flex-col justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase text-orange">Başlangıç</span>
+        <h3 class="font-serif text-2xl font-bold mt-1">Temel Yönetim</h3>
+        <div class="my-4 pb-4 border-b border-cherry/10">
+          <span class="font-serif text-4xl font-bold">₺10.570</span> <span class="text-xs text-cherry/60">/ ay</span>
         </div>
+        <ul class="space-y-2.5 text-sm text-cherry/85 mb-6">
+          <li>✓ Aylık 1 Gün İşletmede Çekim</li>
+          <li>✓ 4 Adet Kurgu Reels Videosu</li>
+          <li>✓ 8 Adet Tasarım Post & Hikaye</li>
+          <li>✓ Profil & Biyografi Optimizasyonu</li>
+          <li>✓ Aylık Performans Özeti</li>
+        </ul>
+      </div>
+      <button onclick="openModal('Temel Yönetim Paketi','₺10.570 / ay')" class="w-full py-3 rounded-xl border-2 border-cherry font-bold text-sm hover:bg-cherry hover:text-cream transition">Paketi Seç</button>
+    </div>
 
-        <div class="text-center lg:border-r border-cherry/10">
-          <div class="font-serif text-3xl sm:text-5xl text-orange flex items-center justify-center">
-            <span>+</span><span class="counter" data-target="1450">0</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-cherry/75 mt-2 uppercase tracking-wider">Üretilen Reels & Tanıtım Filmi</p>
+    <!-- Profesyonel -->
+    <div class="card bg-cherry text-cream p-7 rounded-3xl border-2 border-orange shadow-xl flex flex-col justify-between relative">
+      <span class="absolute -top-3 right-6 bg-orange text-cream text-[10px] font-bold uppercase px-3 py-1 rounded-full">En Çok Tercih Edilen</span>
+      <div>
+        <span class="text-xs font-bold uppercase text-peach">Profesyonel</span>
+        <h3 class="font-serif text-2xl font-bold mt-1">Büyüme & Prodüksiyon</h3>
+        <div class="my-4 pb-4 border-b border-cream/15">
+          <span class="font-serif text-4xl font-bold text-peach">₺17.750</span> <span class="text-xs text-cream/70">/ ay</span>
         </div>
+        <ul class="space-y-2.5 text-sm text-cream/90 mb-6">
+          <li>✓ Aylık 2 Gün Profesyonel Saha Çekimi</li>
+          <li>✓ 8 Adet Trend & Senaryolu Reels</li>
+          <li>✓ 12 Adet Post + Günlük Hikaye Planı</li>
+          <li>✓ Meta Reklam Kampanya Yönetimi</li>
+          <li>✓ Yorum & DM Moderasyon Desteği</li>
+        </ul>
+      </div>
+      <button onclick="openModal('Büyüme & Prodüksiyon Paketi','₺17.750 / ay')" class="w-full py-3 rounded-xl bg-orange text-cream font-bold text-sm hover:bg-peach hover:text-cherry transition">Hemen Başla</button>
+    </div>
 
-        <div class="text-center lg:border-r border-cherry/10">
-          <div class="font-serif text-3xl sm:text-5xl text-cherry flex items-center justify-center">
-            <span>+</span><span class="counter" data-target="320">0</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-cherry/75 mt-2 uppercase tracking-wider">Saha & Stüdyo Prodüksiyonu</p>
+    <!-- Kurumsal VIP -->
+    <div class="card bg-white p-7 rounded-3xl border border-cherry/10 flex flex-col justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase text-orange">Kurumsal VIP</span>
+        <h3 class="font-serif text-2xl font-bold mt-1">Tam Kapsam Ajans</h3>
+        <div class="my-4 pb-4 border-b border-cherry/10">
+          <span class="font-serif text-4xl font-bold">₺22.500</span> <span class="text-xs text-cherry/60">/ ay</span>
         </div>
+        <ul class="space-y-2.5 text-sm text-cherry/85 mb-6">
+          <li>✓ Aylık 4 Gün Tam Prodüksiyon Çekim</li>
+          <li>✓ 16 Adet Özel Kurgu Reels & Tanıtım</li>
+          <li>✓ 20 Adet Post + Aktif Hikaye Kurgusu</li>
+          <li>✓ Profesyonel Ürün & Mekan Fotoğrafları</li>
+          <li>✓ İleri Düzey Meta Reklam & Raporlama</li>
+        </ul>
+      </div>
+      <button onclick="openModal('Tam Kapsam Ajans Paketi','₺22.500 / ay')" class="w-full py-3 rounded-xl border-2 border-cherry font-bold text-sm hover:bg-cherry hover:text-cream transition">Paketi Seç</button>
+    </div>
+  </div>
+</section>
 
-        <div class="text-center">
-          <div class="font-serif text-3xl sm:text-5xl text-orange flex items-center justify-center">
-            <span>%</span><span class="counter" data-target="98">0</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-cherry/75 mt-2 uppercase tracking-wider">Sözleşme Yenileme Oranı</p>
+<!-- Tek Seferlik Çekim Paketleri -->
+<section id="cekim" class="py-14 px-4 bg-peach/20 border-y border-cherry/10">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-orange text-xs font-bold tracking-widest uppercase">Proje Bazlı Prodüksiyon</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Tek Seferlik Çekim Paketleri</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-cherry/10 flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Reels Çekim Paketi</h3>
+          <p class="text-xs text-cherry/75 mt-2 mb-4">Yarım gün (3 saat) saha çekimi, dikey formatta 5 adet kurgulanmış ve müzik/altyazı eklenmiş Reels videosu teslimi.</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-cherry/10">
+          <span class="font-serif text-2xl font-bold text-cherry">₺8.750</span>
+          <button onclick="openModal('Tek Seferlik Reels Çekim Paketi','₺8.750')" class="bg-cherry text-cream text-xs font-bold px-4 py-2 rounded-lg hover:bg-orange transition">Randevu Al</button>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-cherry/10 flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Ürün & Menü Fotoğraf Çekimi</h3>
+          <p class="text-xs text-cherry/75 mt-2 mb-4">İşletmenizde veya stüdyoda özel ışık kurulumuyla 30 kare yüksek çözünürlüklü, renk düzenlemesi yapılmış ürün/menü fotoğrafı.</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-cherry/10">
+          <span class="font-serif text-2xl font-bold text-cherry">₺12.750</span>
+          <button onclick="openModal('Ürün & Menü Fotoğraf Çekimi','₺12.750')" class="bg-cherry text-cream text-xs font-bold px-4 py-2 rounded-lg hover:bg-orange transition">Randevu Al</button>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-cherry/10 flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Tam Gün Marka Prodüksiyonu</h3>
+          <p class="text-xs text-cherry/75 mt-2 mb-4">6 saat saha çekimi, 1 adet yatay marka tanıtım filmi, 6 adet Reels videosu ve 25 adet mekan/ekip fotoğrafı teslimi.</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-cherry/10">
+          <span class="font-serif text-2xl font-bold text-cherry">₺10.750</span>
+          <button onclick="openModal('Tam Gün Marka Prodüksiyonu','₺10.750')" class="bg-cherry text-cream text-xs font-bold px-4 py-2 rounded-lg hover:bg-orange transition">Randevu Al</button>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- NELER YAPIYORUZ? (YÖNETİM & PRODÜKSİYON ODAKLI 6 HİZMET) -->
-  <section id="hizmetler" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="max-w-3xl mx-auto text-center mb-16">
-        <span class="inline-block px-4 py-1.5 rounded-full bg-peach/45 text-cherry text-xs font-extrabold uppercase tracking-widest mb-4">
-          Neler Yapıyoruz?
-        </span>
-        <h2 class="font-serif text-3xl sm:text-5xl text-cherry leading-tight">
-          Kreatif Prodüksiyon ve Stratejik Sosyal Medya Yönetimi
-        </h2>
-        <p class="text-cherry/75 mt-4 text-base sm:text-lg">
-          Çekim aşamasından kurguya, grid tasarımından reklam optimizasyonuna kadar markanızın tüm dijital vitrinini tek çatı altında yönetiyoruz.
-        </p>
-      </div>
+<!-- Alt Çağrı & Footer -->
+<footer class="bg-cherry text-cream py-14 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3">Markanız için çekim planlayalım.</h2>
+    <p class="text-cream/75 text-sm mb-7 max-w-lg mx-auto">Sosyal medya yönetimi veya profesyonel fotoğraf/video çekimi için hemen bizimle iletişime geçin.</p>
+    <div class="flex justify-center">
+      <button onclick="openModal('WhatsApp Hızlı İletişim','Bilgi Talebi')" class="bg-orange text-cream font-bold px-8 py-3.5 rounded-full hover:bg-peach hover:text-cherry transition">WhatsApp'tan İletişime Geç</button>
+    </div>
+    <div class="mt-10 pt-6 border-t border-cream/10 text-xs text-cream/60">
+      © 2026 Antez Medya • Sosyal Medya Yöneticiliği & Prodüksiyon
+    </div>
+  </div>
+</footer>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Hizmet 1 -->
-        <div class="group bg-white/75 hover:bg-cherry rounded-3xl p-8 border border-cherry/10 hover:border-cherry transition-all duration-300 shadow-sm hover:shadow-editorial">
-          <div class="w-14 h-14 rounded-2xl bg-peach/50 group-hover:bg-orange text-cherry group-hover:text-cream flex items-center justify-center mb-6 transition-colors">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h3 class="font-serif text-2xl text-cherry group-hover:text-cream transition-colors">Aylık Sosyal Medya Yöneticiliği</h3>
-          <p class="text-sm text-cherry/75 group-hover:text-cream/80 mt-3 leading-relaxed transition-colors">
-            Sektör ve rakip analizine dayalı aylık içerik takvimi, metin yazarlığı, düzenli post/story paylaşımı ve topluluk moderasyonu ile hesabınızı aktif tutuyoruz.
-          </p>
-          <div class="mt-6 pt-4 border-t border-cherry/10 group-hover:border-cream/15 flex items-center justify-between text-xs font-bold text-orange">
-            <span>İçerik Takvimi + Moderasyon</span>
-            <span>01</span>
-          </div>
-        </div>
+<!-- Brifing & WhatsApp Başvuru Penceresi -->
+<div id="modal" class="fixed inset-0 z-50 hidden bg-cherry/70 backdrop-blur-sm items-center justify-center p-4">
+  <div class="bg-cream text-cherry w-full max-w-md rounded-3xl p-6 sm:p-7 relative shadow-2xl">
+    <button onclick="closeModal()" class="absolute top-4 right-5 text-xl font-bold text-cherry/60 hover:text-orange">✕</button>
+    <span class="text-[11px] font-bold uppercase tracking-widest text-orange">Antez Medya Başvuru</span>
+    <h3 id="mTitle" class="font-serif text-2xl font-bold mt-1">Paket Başvurusu</h3>
+    <div id="mPrice" class="text-sm font-bold text-orange mb-4"></div>
+    <form onsubmit="sendWhatsApp(event)" class="space-y-3">
+      <input id="fBrand" required type="text" placeholder="Marka / İşletme Adınız" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cherry/15 text-sm outline-none focus:border-orange">
+      <input id="fInsta" required type="text" placeholder="Instagram Kullanıcı Adınız (@...)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cherry/15 text-sm outline-none focus:border-orange">
+      <input id="fCity" required type="text" placeholder="Bulunduğunuz Şehir / İlçe" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cherry/15 text-sm outline-none focus:border-orange">
+      <textarea id="fNote" rows="2" placeholder="Çekim veya yönetim beklentiniz (İsteğe bağlı)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cherry/15 text-sm outline-none focus:border-orange"></textarea>
+      <button type="submit" class="w-full py-3 rounded-xl bg-cherry text-cream font-bold text-sm hover:bg-orange transition">WhatsApp ile Gönder</button>
+    </form>
+  </div>
+</div>
 
-        <!-- Hizmet 2 -->
-        <div class="group bg-white/75 hover:bg-cherry rounded-3xl p-8 border border-cherry/10 hover:border-cherry transition-all duration-300 shadow-sm hover:shadow-editorial">
-          <div class="w-14 h-14 rounded-2xl bg-peach/50 group-hover:bg-orange text-cherry group-hover:text-cream flex items-center justify-center mb-6 transition-colors">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h3 class="font-serif text-2xl text-cherry group-hover:text-cream transition-colors">Profesyonel Video & Reels Çekimi</h3>
-          <p class="text-sm text-cherry/75 group-hover:text-cream/80 mt-3 leading-relaxed transition-colors">
-            İşletmenize veya stüdyomuza gelerek 4K kamera, gimbal ve profesyonel ışık kurulumuyla dikkat çekici mekan, ürün ve ekip tanıtım videoları çekiyoruz.
-          </p>
-          <div class="mt-6 pt-4 border-t border-cherry/10 group-hover:border-cream/15 flex items-center justify-between text-xs font-bold text-orange">
-            <span>Saha Çekimi + Sinematik Kurgu</span>
-            <span>02</span>
-          </div>
-        </div>
+<script>
+const WHATSAPP_NO = "905457169891";
+let selectedTitle = "", selectedPrice = "";
 
-        <!-- Hizmet 3 -->
-        <div class="group bg-white/75 hover:bg-cherry rounded-3xl p
+function openModal(title, price) {
+  selectedTitle = title;
+  selectedPrice = price;
+  document.getElementById("mTitle").innerText = title;
+  document.getElementById("mPrice").innerText = price;
+  const m = document.getElementById("modal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+
+function closeModal() {
+  const m = document.getElementById("modal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+function sendWhatsApp(e) {
+  e.preventDefault();
+  const brand = document.getElementById("fBrand").value.trim();
+  const insta = document.getElementById("fInsta").value.trim();
+  const city = document.getElementById("fCity").value.trim();
+  const note = document.getElementById("fNote").value.trim();
+  const text = `Merhaba Antez Medya,\n*Hizmet:* ${selectedTitle} (${selectedPrice})\n*Marka:* ${brand}\n*Instagram:* ${insta}\n*Konum:* ${city}${note ? `\n*Not:* ${note}` : ""}`;
+  window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(text)}`, "_blank");
+  closeModal();
+}
+</script>
+</body>
+</html>
